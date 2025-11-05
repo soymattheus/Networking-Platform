@@ -1,40 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Plataforma de Gestão para Grupos de Networking
 
-## Getting Started
+## 🚀 Visão Geral
+Este projeto é uma plataforma web fullstack desenvolvida em **Next.js (React)** com backend em **Node.js** e banco de dados **SQLite**. Ela foi criada para digitalizar a gestão de grupos de networking, substituindo planilhas por um sistema centralizado e eficiente.
 
-First, run the development server:
+A aplicação cobre o **fluxo de admissão de novos membros** e um **Dashboard de Performance** com indicadores básicos.
 
+---
+
+## 📦 Tecnologias Utilizadas
+- **Frontend / Backend:** [Next.js 16.0.1](https://nextjs.org/)
+- **Banco de Dados:** SQLite3
+- **Bibliotecas:** React, nanoid
+- **Testes:** Jest e React Testing Library
+- **Estilo:** Tailwind
+
+---
+
+## 🧰 Pré-requisitos
+Certifique-se de ter instalado em sua máquina:
+- [Node.js](https://nodejs.org/) (v18 ou superior)
+- [npm](https://www.npmjs.com/) ou [yarn](https://yarnpkg.com/)
+
+---
+
+## ⚙️ Instalação
+1. Clone o repositório ou extraia o arquivo ZIP:
+   ```bash
+   git clone https://github.com/soymattheus/Networking-Platform.git
+   cd Networking-Platform
+   ```
+   ou
+   ```bash
+   unzip Networking-Platform.zip
+   cd Networking-Platform
+   ```
+
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+
+3. Crie o arquivo `.env.local` na raiz do projeto com as variáveis de ambiente:
+   ```bash
+   ADMIN_SECRET=seu_segredo_aqui
+   NEXT_PUBLIC_ADMIN_SECRET=seu_segredo_aqui
+   DATABASE_URL=./dev.db
+   ```
+
+---
+
+## ▶️ Execução
+### Ambiente de Desenvolvimento
+Para iniciar o servidor local:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+O projeto será executado em [http://localhost:3000](http://localhost:3000)
+
+### Ambiente de Produção
+Para gerar e iniciar o build de produção:
+```bash
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## 🌐 Rotas Principais
+| Página | Caminho | Descrição |
+|:-------|:---------|:-----------|
+| 🏠 Página Pública | `/` | Formulário de intenção de participação |
+| 🔐 Área Administrativa | `/admin` | Aprovação e rejeição de intenções |
+| 📩 Página de Convite | `/invite/[token]` | Cadastro completo via token de convite |
+| 📊 Dashboard | `/dashboard` | Indicadores de desempenho (módulo B) |
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## 📡 Endpoints Principais
+| Método | Endpoint | Descrição |
+|:-------|:----------|:-----------|
+| `POST` | `/api/intentions` | Submete uma intenção de participação |
+| `GET` | `/api/admin/intentions` | Lista todas as intenções (admin) |
+| `POST` | `/api/admin/intentions/:id/decision` | Aprova ou recusa uma intenção |
+| `GET` | `/api/invite/:token` | Verifica a validade do token de convite |
+| `POST` | `/api/invite/:token/register` | Completa o cadastro do membro |
+| `GET` | `/api/dashboard/summary` | Retorna estatísticas para o dashboard |
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🧪 Testes
+O projeto usa Jest e Testing Library. Para executar os testes:
+```bash
+npm run test
+```
 
-To learn more about Next.js, take a look at the following resources:
+Você pode adicionar mais testes em `__tests__/` conforme desejar.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔒 Segurança
+- Rotas administrativas e dashboard são protegidas por `ADMIN_SECRET`.
+- Nunca comite `.env.local` no repositório.
+- Para ambiente de produção, recomenda-se migrar para **PostgreSQL** e adicionar autenticação real (JWT ou NextAuth).
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 💡 Melhorias Futuras
+- Implementar autenticação real (NextAuth ou JWT)
+- Envio de e-mails reais via SendGrid/SMTP
+- Mover banco de dados para PostgreSQL
+- Adicionar testes de integração e e2e (Cypress)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+---
+
+## 👨‍💻 Autor
+**Matgeus Tavares**
